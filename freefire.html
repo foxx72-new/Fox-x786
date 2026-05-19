@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Fire Top-Up</title>
+  <link rel="stylesheet" href="freefire.css">
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+  <div class="navbar">
+
+    <h1>FREE FIRE TOP-UP</h1>
+
+    <div class="cart-area">
+      🛒 Cart :
+      <span id="cart-count">0</span>
+    </div>
+
+  </div>
+
+  <p class="subtitle">
+    Instant Delivery • Safe Payment • 50% OFF
+  </p>
+
+</header>
+
+<!-- TOPUP SECTION -->
+
+<section class="cards">
+
+  <!-- 100 -->
+
+  <div class="card">
+
+    <div class="discount">50% OFF</div>
+
+    <img src="/OIP (2).jpg">
+
+    <h2>100 Diamonds</h2>
+
+    <p class="old">₹80</p>
+
+    <p class="price">₹40</p>
+
+    <button onclick="addCart()">
+      Add To Cart
+    </button>
+
+    <button class="buy-btn" onclick="openPopup()">
+      Buy Now
+    </button>
+
+  </div>
+
+  <!-- 310 -->
+
+  <div class="card">
+
+    <div class="discount">50% OFF</div>
+
+    <img src="/OIP (2).jpg">
+
+    <h2>310 Diamonds</h2>
+
+    <p class="old">₹240</p>
+
+    <p class="price">₹120</p>
+
+    <button onclick="addCart()">
+      Add To Cart
+    </button>
+
+    <button class="buy-btn" onclick="openPopup()">
+      Buy Now
+    </button>
+
+  </div>
+
+  <!-- 520 -->
+
+  <div class="card">
+
+    <div class="discount">50% OFF</div>
+
+    <img src="/OIP (2).jpg">
+
+    <h2>520 Diamonds</h2>
+
+    <p class="old">₹400</p>
+
+    <p class="price">₹200</p>
+
+    <button onclick="addCart()">
+      Add To Cart
+    </button>
+
+    <button class="buy-btn" onclick="openPopup()">
+      Buy Now
+    </button>
+
+  </div>
+
+  <!-- 1060 -->
+
+  <div class="card">
+
+    <div class="discount">50% OFF</div>
+
+    <img src="/OIP (2).jpg"
+    <h2>1060 Diamonds</h2>
+
+    <p class="old">₹800</p>
+
+    <p class="price">₹400</p>
+
+    <button onclick="addCart()">
+      Add To Cart
+    </button>
+
+    <button class="buy-btn" onclick="openPopup()">
+      Buy Now
+    </button>
+
+  </div>
+
+  <!-- WEEKLY -->
+
+  <div class="card">
+
+    <div class="discount">50% OFF</div>
+
+    <img src="/OIP.jpg">
+
+    <h2>Weekly Membership</h2>
+
+    <p class="old">₹159</p>
+
+    <p class="price">₹79</p>
+
+    <button onclick="addCart()">
+      Add To Cart
+    </button>
+
+    <button class="buy-btn" onclick="openPopup()">
+      Buy Now
+    </button>
+
+  </div>
+
+  <!-- MONTHLY -->
+
+  <div class="card">
+
+    <div class="discount">50% OFF</div>
+
+    <img src="/OIP (3).jpg">
+
+    <h2>Monthly Membership</h2>
+
+    <p class="old">₹799</p>
+
+    <p class="price">₹399</p>
+
+    <button onclick="addCart()">
+      Add To Cart
+    </button>
+
+    <button class="buy-btn" onclick="openPopup()">
+      Buy Now
+    </button>
+
+  </div>
+
+</section>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+  <div class="popup-box">
+
+    <span class="close" onclick="closePopup()">×</span>
+
+    <!-- UID -->
+
+    <div id="uid-section">
+
+      <h2>Enter Free Fire UID</h2>
+
+      <input type="text"
+      id="uid"
+      placeholder="Enter UID">
+
+      <button onclick="nextPayment()">
+        Continue
+      </button>
+
+    </div>
+
+    <!-- PAYMENT -->
+
+    <div id="payment-section"
+    style="display:none;">
+
+      <h2 class="pay-title">
+        Complete Payment
+      </h2>
+
+      <img src="YOUR-QR.png" class="qr">
+
+      <div class="instructions">
+
+        <h3>Payment Instructions</h3>
+
+        <p>1. Scan QR using GPay / Paytm / PhonePe.</p>
+
+        <p>2. Complete payment successfully.</p>
+
+        <p>3. Copy UTR Number.</p>
+
+        <p>4. Paste UTR correctly below.</p>
+
+        <p>5. Diamonds delivered instantly.</p>
+
+      </div>
+
+      <input type="text"
+      placeholder="Enter UTR Number">
+
+      <button class="submit-btn">
+        Submit Payment
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+
+  <p>© 2026 Free Fire Top-Up Website</p>
+
+</footer>
+
+<script>
+
+let cart = 0;
+
+function addCart(){
+
+cart++;
+
+document.getElementById("cart-count").innerHTML = cart;
+
+}
+
+function openPopup(){
+
+document.getElementById("popup").style.display="flex";
+
+}
+
+function closePopup(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+function nextPayment(){
+
+let uid = document.getElementById("uid").value;
+
+if(uid.length >= 8){
+
+document.getElementById("uid-section").style.display="none";
+
+document.getElementById("payment-section").style.display="block";
+
+}else{
+
+alert("Enter Valid UID");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

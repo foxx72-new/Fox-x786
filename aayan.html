@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Free Fire Top-Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="overlay">
+
+    <header>
+
+      <div class="navbar">
+
+        <h1>🔥 FREE FIRE TOP-UP</h1>
+
+        <div class="cart-box" onclick="openCart()">
+          🛒 Cart :
+          <span id="cart-count">0</span>
+        </div>
+
+      </div>
+
+      <p class="subtitle">
+        Instant Delivery • Safe Payment • 50% OFF
+      </p>
+
+    </header>
+
+  </div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="cards">
+
+  <div class="card">
+    <div class="discount">50% OFF</div>
+    <img src="https://wallpapercave.com/wp/wp5128415.jpg">
+
+    <h2>100 Diamonds</h2>
+
+    <p class="old">₹80</p>
+
+    <p class="price">₹40</p>
+
+    <button onclick="addToCart('100 Diamonds',40)">
+      Add To Cart
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="discount">50% OFF</div>
+    <img src="https://wallpapercave.com/wp/wp5128415.jpg">
+
+    <h2>310 Diamonds</h2>
+
+    <p class="old">₹240</p>
+
+    <p class="price">₹120</p>
+
+    <button onclick="addToCart('310 Diamonds',120)">
+      Add To Cart
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="discount">50% OFF</div>
+    <img src="https://wallpapercave.com/wp/wp5128415.jpg">
+
+    <h2>520 Diamonds</h2>
+
+    <p class="old">₹400</p>
+
+    <p class="price">₹200</p>
+
+    <button onclick="addToCart('520 Diamonds',200)">
+      Add To Cart
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="discount">50% OFF</div>
+    <img src="https://wallpapercave.com/wp/wp5128415.jpg">
+
+    <h2>1060 Diamonds</h2>
+
+    <p class="old">₹800</p>
+
+    <p class="price">₹400</p>
+
+    <button onclick="addToCart('1060 Diamonds',400)">
+      Add To Cart
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="discount">50% OFF</div>
+    <img src="https://wallpapercave.com/wp/wp5128415.jpg">
+
+    <h2>Weekly Membership</h2>
+
+    <p class="old">₹159</p>
+
+    <p class="price">₹79</p>
+
+    <button onclick="addToCart('Weekly Membership',79)">
+      Add To Cart
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="discount">50% OFF</div>
+    <img src="https://wallpapercave.com/wp/wp5128415.jpg">
+
+    <h2>Monthly Membership</h2>
+
+    <p class="old">₹799</p>
+
+    <p class="price">₹399</p>
+
+    <button onclick="addToCart('Monthly Membership',399)">
+      Add To Cart
+    </button>
+  </div>
+
+</section>
+
+<!-- CART PAGE -->
+
+<div class="cart-page" id="cart-page">
+
+  <div class="cart-content">
+
+    <span class="close" onclick="closeCart()">×</span>
+
+    <h2>🛒 Your Cart</h2>
+
+    <div id="cart-items"></div>
+
+    <div class="total-box">
+      Total : ₹<span id="total">0</span>
+    </div>
+
+    <button class="continue-btn" onclick="continuePayment()">
+      Continue
+    </button>
+
+  </div>
+
+</div>
+
+<!-- PAYMENT POPUP -->
+
+<div class="popup" id="popup">
+
+  <div class="popup-box">
+
+    <span class="close" onclick="closePopup()">×</span>
+
+    <!-- UID -->
+
+    <div id="uid-section">
+
+      <h2>Enter Free Fire UID</h2>
+
+      <input type="text"
+      id="uid"
+      placeholder="Enter UID">
+
+      <button onclick="nextPayment()">
+        Continue
+      </button>
+
+    </div>
+
+    <!-- PAYMENT -->
+
+    <div id="payment-section"
+    style="display:none;">
+
+      <h2>Complete Payment</h2>
+
+      <img src="YOUR-QR.png" class="qr">
+
+      <div class="instructions">
+
+        <h3>Payment Instructions</h3>
+
+        <p>1. Scan QR using GPay / Paytm / PhonePe.</p>
+
+        <p>2. Complete payment successfully.</p>
+
+        <p>3. Copy UTR Number.</p>
+
+        <p>4. Paste UTR correctly below.</p>
+
+      </div>
+
+      <input type="text"
+      id="utr"
+      placeholder="Enter 12 Digit UTR">
+
+      <button onclick="submitPayment()">
+        Submit Payment
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Free Fire Top-Up Website</p>
+</footer>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+function addToCart(name,price){
+
+cart.push({name,price});
+
+total += price;
+
+document.getElementById("cart-count").innerHTML = cart.length;
+
+updateCart();
+
+}
+
+function updateCart(){
+
+let cartItems = document.getElementById("cart-items");
+
+cartItems.innerHTML = "";
+
+cart.forEach(item=>{
+
+cartItems.innerHTML += `
+<div class="cart-item">
+  <span>${item.name}</span>
+  <span>₹${item.price}</span>
+</div>
+`;
+
+});
+
+document.getElementById("total").innerHTML = total;
+
+}
+
+function openCart(){
+document.getElementById("cart-page").style.display="flex";
+}
+
+function closeCart(){
+document.getElementById("cart-page").style.display="none";
+}
+
+function continuePayment(){
+
+if(cart.length == 0){
+alert("Cart Empty");
+return;
+}
+
+closeCart();
+
+document.getElementById("popup").style.display="flex";
+
+}
+
+function closePopup(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+function nextPayment(){
+
+let uid = document.getElementById("uid").value;
+
+if(uid.length < 8 || uid.length > 10){
+
+alert("UID Must Be 8 To 10 Digits");
+
+}else{
+
+document.getElementById("uid-section").style.display="none";
+
+document.getElementById("payment-section").style.display="block";
+
+}
+
+}
+
+function submitPayment(){
+
+let utr = document.getElementById("utr").value;
+
+if(utr.length != 12){
+
+alert("Enter Valid 12 Digit UTR Number");
+
+}else{
+
+alert("Payment Submitted Successfully ✅");
+
+location.reload();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
